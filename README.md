@@ -54,7 +54,6 @@ The [Releases](https://github.com/unpins/gzip/releases) page has standalone bina
 
 ## Build notes
 
-- **Windows:** built with mingw-w64.
 - **argv[0] mode detection** is compiled in by a patch that sets `GNU_STANDARD` to 0 in `gzip.c`; stock gzip leaves that block out (`GNU_STANDARD` defaults to 1) and relies on the dropped shell scripts instead.
 - **Not included:** the shell-script companions `zcmp`, `zdiff`, `zegrep`, `zfgrep`, `zforce`, `zgrep`, `zless`, `zmore`, `znew` and `gzexe` (they need an external shell plus `cmp`/`grep`/`sed`/`less`).
 - **Tests:** gzip's test suite runs on native builds (0 failures under static-musl; the timing-sensitive `pipe-output` test is dropped by a patch) and is skipped on cross targets the build host can't execute.
